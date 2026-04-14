@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Apex Noir</title>
+  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
+  <style>
+    body { background:black; color:white; font-family:sans-serif; text-align:center; }
+    h1 { color:red; }
+    button { background:red; color:white; padding:10px; border:none; margin-top:10px; }
+    input, textarea { width:80%; padding:10px; margin:5px; }
+  </style>
+</head>
+<body>
+
+<h1>Apex Noir</h1>
+<p>Premium digital solutions for your business</p>
+
+<h2>Contact Us</h2>
+
+<form id=\"contactForm\">
+  <input type=\"text\" placeholder=\"Name\" id=\"name\" required><br>
+  <input type=\"email\" placeholder=\"Email\" id=\"email\" required><br>
+  <textarea placeholder=\"Message\" id=\"message\" required></textarea><br>
+  <button type=\"submit\">Send</button>
+</form>
+
+<br>
+
+<a href=\"https://wa.me/917290910393\">
+  <button>Chat on WhatsApp</button>
+</a>
+
+<h3>Pay via UPI: 13093128</h3>
+
+<script>
+document.getElementById(\"contactForm\").addEventListener(\"submit\", async function(e){
+  e.preventDefault();
+
+  const res = await fetch(\"https://apex-noir-backend-production.up.railway.app/api/contact\", {
+    method: \"POST\",
+    headers: { \"Content-Type\": \"application/json\" },
+    body: JSON.stringify({
+      name: document.getElementById(\"name\").value,
+      email: document.getElementById(\"email\").value,
+      message: document.getElementById(\"message\").value
+    })
+  });
+
+  if(res.ok){
+    alert(\"Message sent!\");
+  } else {
+    alert(\"Error sending message\");
+  }
+});
+</script>
+
+</body>
+</html>
